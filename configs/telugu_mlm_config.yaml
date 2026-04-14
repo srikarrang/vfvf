@@ -1,0 +1,29 @@
+experiment_name: telugu-mlm-xlmr
+base_model_name: xlm-roberta-base
+train_file: data/sample_telugu.txt
+validation_split_ratio: 0.1
+max_sequence_length: 128
+mlm_probability: 0.15
+seed: 42
+
+training:
+  output_dir: artifacts/telugu-mlm-xlmr
+  num_train_epochs: 3
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 50
+  save_total_limit: 2
+  fp16: false
+
+aws:
+  region: us-east-1
+  role_arn: arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole
+  s3_bucket: your-s3-bucket-name
+  s3_prefix: telugu-mlm
+  instance_type: ml.g5.xlarge
+  dependencies_file: requirements.txt
